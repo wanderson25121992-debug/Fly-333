@@ -1,0 +1,51 @@
+-- Criar aba pequena
+local gui = Instance.new("ScreenGui")
+gui.Name = "SpeedGui"
+gui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 200, 0, 80)
+frame.Position = UDim2.new(0, 10, 0, 10)
+frame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+frame.BorderSizePixel = 0
+frame.Parent = gui
+
+-- Criar botão e campo de entrada
+local button = Instance.new("TextButton")
+button.Text = "Definir Velocidade"
+button.Size = UDim2.new(0, 100, 0, 30)
+button.Position = UDim2.new(0, 10, 0, 10)
+button.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+button.BorderSizePixel = 0
+button.TextColor3 = Color3.fromRGB(0, 0, 0)
+button.FontSize = Enum.FontSize.Size14
+button.Font = Enum.Font.SourceSansBold
+button.Parent = frame
+
+local speedInput = Instance.new("TextBox")
+speedInput.Text = ""
+speedInput.PlaceholderText = "Velocidade"
+speedInput.Size = UDim2.new(0, 100, 0, 30)
+speedInput.Position = UDim2.new(0, 110, 0, 10)
+speedInput.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+speedInput.BorderSizePixel = 0
+speedInput.TextColor3 = Color3.fromRGB(0, 0, 0)
+speedInput.FontSize = Enum.FontSize.Size14
+speedInput.Font = Enum.Font.SourceSansBold
+speedInput.Parent = frame
+
+-- Definir evento do botão
+button.MouseButton1Click:Connect(function()
+    local speed = tonumber(speedInput.Text)
+    if speed then
+        -- Definir velocidade do personagem
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = speed
+    end
+end)
+
+-- Fechar aba quando clicar fora
+frame.InputBegan:Connect(function(input)
+    if input.KeyCode == Enum.KeyCode.Escape then
+        frame.Visible = false
+    end
+end)
